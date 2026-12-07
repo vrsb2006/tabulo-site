@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabulo: export any table or list to Excel, CSV & Google Sheets</title>
+  <meta name="description" content="Tabulo is a Chrome extension that exports tables, product lists and search results to Excel, CSV or Google Sheets in one click, and can collect every page automatically. Private: runs 100% in your browser.">
+  <link rel="icon" href="img/icon.png">
+  <meta property="og:title" content="Tabulo: tables & lists to Excel in one click">
+  <meta property="og:description" content="Export any table or list on a web page to Excel, CSV or Google Sheets. Collect every page automatically.">
+  <meta property="og:image" content="img/screenshot-1.jpg">
+  <style>
+    :root { --g: #16a34a; --gd: #15803d; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+    a { color: var(--gd); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; }
+    .brand img { width: 32px; height: 32px; }
+    nav .links a { margin-left: 22px; color: var(--muted); text-decoration: none; font-size: 15px; }
+    .hero { background: linear-gradient(135deg, #ecfdf5, #f0f9ff); padding: 56px 0 0; text-align: center; overflow: hidden; }
+    h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -1px; }
+    h1 em { font-style: normal; color: var(--g); }
+    .lead { font-size: 20px; color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+    .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--g); color: #fff; text-decoration: none;
+           font-weight: 700; padding: 15px 28px; border-radius: 12px; font-size: 18px; box-shadow: 0 8px 24px rgba(22,163,74,.3); }
+    .cta:hover { background: var(--gd); }
+    .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+    .hero img.shot { display: block; width: 100%; max-width: 980px; margin: 44px auto 0; border-radius: 14px 14px 0 0;
+                     box-shadow: 0 -10px 50px rgba(15,23,42,.12); }
+    section { padding: 72px 0; }
+    h2 { font-size: clamp(26px, 3.5vw, 36px); margin: 0 0 12px; letter-spacing: -.5px; text-align: center; }
+    .sub { text-align: center; color: var(--muted); margin: 0 auto 44px; max-width: 640px; }
+    .feature { display: grid; grid-template-columns: 1fr 1.4fr; gap: 44px; align-items: center; margin-bottom: 64px; }
+    .feature:nth-child(even) { grid-template-columns: 1.4fr 1fr; }
+    .feature:nth-child(even) .txt { order: 2; }
+    .feature h3 { font-size: 26px; margin: 0 0 10px; }
+    .feature p { color: var(--muted); margin: 0 0 10px; }
+    .feature img { width: 100%; border-radius: 12px; box-shadow: 0 12px 40px rgba(15,23,42,.14); }
+    .tag { display: inline-block; background: #f59e0b; color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 5px; vertical-align: 4px; }
+    .grey { background: #f8fafc; }
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 760px; margin: 0 auto; }
+    .plan { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+    .plan.pro { border: 2px solid var(--g); }
+    .plan h3 { margin: 0; font-size: 22px; }
+    .price { font-size: 36px; font-weight: 800; margin: 8px 0 14px; }
+    .price small { font-size: 16px; color: var(--muted); font-weight: 400; }
+    .plan ul { list-style: none; padding: 0; margin: 0; }
+    .plan li { padding: 7px 0 7px 28px; position: relative; border-top: 1px solid #f1f5f9; }
+    .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--g); font-weight: 800; }
+    .faq { max-width: 760px; margin: 0 auto; }
+    details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+    summary { font-weight: 600; cursor: pointer; font-size: 18px; }
+    details p { color: var(--muted); margin: 10px 0 0; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 760px) {
+      .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
+      .feature:nth-child(even) .txt { order: 0; }
+      .plans { grid-template-columns: 1fr; }
+      nav .links a:not(:last-child) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="./"><img src="img/icon.png" alt="">Tabulo</a>
+        <div class="links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+      </nav>
+      <h1>Any table or list on the web,<br><em>in your spreadsheet</em> in one click</h1>
+      <p class="lead">Tabulo exports tables, product listings and search results to Excel, CSV or Google Sheets, and can collect every page for you.</p>
+      <a class="cta" id="install" href="#">Add to Chrome, it's free</a>
+      <div class="note">No account needed · Runs 100% in your browser</div>
+      <img class="shot" src="img/screenshot-1.jpg" alt="Tabulo exporting a revenue table to Excel">
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Stop copy-pasting into spreadsheets</h2>
+      <p class="sub">Click the icon, pick what you want, export. Tabulo does the tedious part.</p>
+
+      <div class="feature">
+        <div class="txt">
+          <h3>Lists, not just tables</h3>
+          <p>Most exporters only read HTML tables. Tabulo also understands product grids, search results and card layouts, and splits every item into neat columns: title, price, rating, link.</p>
+        </div>
+        <img src="img/screenshot-2.jpg" alt="Tabulo turning a product grid into columns" loading="lazy">
+      </div>
+
+      <div class="feature">
+        <div class="txt">
+          <h3>Every page, automatically <span class="tag">PRO</span></h3>
+          <p>Data spread over 50 pages? Tabulo clicks “Next” for you and gathers it all into one sheet. It works with Next buttons, infinite scroll and “Load more”, and removes duplicates.</p>
+          <p>Try it free on up to 3 pages.</p>
+        </div>
+        <img src="img/screenshot-3.jpg" alt="Tabulo collecting 96 rows from 8 pages" loading="lazy">
+      </div>
+
+      <div class="feature">
+        <div class="txt">
+          <h3>Clean data, ready to use</h3>
+          <p>Merged headers are combined, hidden rows skipped, cut-off names recovered. Rename or drop columns before you export, and numbers arrive in Excel as real numbers.</p>
+        </div>
+        <img src="img/screenshot-4.jpg" alt="Renaming and removing columns before export" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="grey">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="sub">Everything on a single page is free, forever. Pro is for collecting data across many pages.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li>Tables, grids and lists on any page</li>
+            <li>Excel, CSV, Google Sheets, JSON, Markdown</li>
+            <li>Rename and remove columns</li>
+            <li>“All pages” on up to 3 pages</li>
+          </ul>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <div class="price" id="pro-price">$12 <small>one-time</small></div>
+          <ul>
+            <li>Everything in Free</li>
+            <li>“All pages” with no page limit</li>
+            <li>Up to 20,000 rows per run</li>
+            <li>All future Pro features</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <h2>Questions</h2>
+      <details><summary>Is my data sent anywhere?</summary><p>No. Tabulo runs entirely inside your browser. It has no servers, no analytics and no tracking. Exports go straight to your computer or clipboard. <a href="privacy.html">Privacy policy</a>.</p></details>
+      <details><summary>Why does “All pages” ask for permission?</summary><p>Chrome normally lets Tabulo read a page only right after you click its icon. To keep reading as it moves to the next page, it needs permission for that one website. It asks only when you start a multi-page run, and you can remove the permission at any time in Chrome's settings.</p></details>
+      <details><summary>Does it work on every website?</summary><p>On most. Chrome blocks all extensions on its own pages (like the Web Store), and some sites draw data as images or require logins and CAPTCHAs that stop automated page-turning. If a page doesn't work, tell us and we'll look into it.</p></details>
+      <details><summary>Can't I just open a CSV in Excel?</summary><p>Yes, and CSV is free. Tabulo's real value is finding the data in messy pages, and collecting it across dozens of pages without copy-pasting.</p></details>
+      <details><summary>Is it allowed to export data from websites?</summary><p>Tabulo only reads what you can already see in your browser. Please respect each website's terms of use and don't use it to collect personal data you're not allowed to process.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap"><span>© 2026 Tabulo</span><span><a href="privacy.html">Privacy policy</a></span></div>
+  </footer>
+</body>
+</html>
